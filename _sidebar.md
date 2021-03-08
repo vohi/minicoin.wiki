@@ -5,8 +5,9 @@
     - [Provider Notes](Provider-Notes)
   - [Configuring Minicoin](Configuring-Minicoin)
 - **Using Minicoin**
-  - [Manual](Manual)
-  - [Jobs](Jobs)
+  - [Basic Usage](Manual/Basic-Usage)
+  - [Running Jobs](Manual/Running-Jobs)
+  - [Available Jobs](Manual/Jobs)
 
 - **Customizing**
   - [Machines](Machines)
