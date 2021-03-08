@@ -14,7 +14,3 @@
 
 - [Machines](Machines)
 - [Roles](Roles)
-
----
-
-- [Sidebar](_sidebar)
