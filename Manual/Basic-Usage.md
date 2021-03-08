@@ -1,5 +1,3 @@
-# Basic Usage
-
 The intended use case is to build and test Qt on VMs managed with minicoin,
 and to run test cases (such as from bug reports or during package testing),
 on a wide range of platforms.
