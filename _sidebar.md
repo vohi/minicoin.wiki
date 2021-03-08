@@ -1,3 +1,5 @@
+- [Minicoin](Minicoin)
+
 **Getting Started**
 
 - [Installation](Installation)
