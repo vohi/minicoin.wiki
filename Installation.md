@@ -17,11 +17,10 @@ To set things up manually, install [Vagrant](https://vagrantup.com). Vagrant
 requires a virtual machine provider, like [VirtualBox](https://virtualbox.org),
 or an account with a cloud provider.
 
-See [provider specific details](provider-notes.md) for more information about providers.
+See [provider specific details](installation/provider-notes) for more information about providers.
 
 If you want to host macOS VMs, you will need to run an SSH server on your host.
-See the [Platform Notes and System Requirements](platform-notes.md)
-for platform specific details.
+See the [Platform Notes and System Requirements](installation/platform-notes) for platform specific details.
 
 ## Optional packages for an optimal experience
 
