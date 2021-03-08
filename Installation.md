@@ -43,7 +43,7 @@ Using machines in the cloud requires a local mutagen installation.
 
 Ansible is a tool for automating the provisioning of machines in a declarative way, making
 it unnecessary to write complex shell scripts. Some of the prebuild
-[roles](minicoin/roles/README.md) use Ansible.
+[roles](roles) use Ansible.
 
 # Security notice
 
