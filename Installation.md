@@ -1,3 +1,5 @@
+[[_TOC_]]
+
 # Setup
 
 Clone this repository, and run the relevant `setup.sh` script to install `minicoin`
