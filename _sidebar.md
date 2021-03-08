@@ -1,19 +1,19 @@
 **Getting Started**
 
-[Installation](Installation)
-[Configuring Minicoin](Configuring-Minicoin)
-[Platform Notes](Platform-Notes)
-[Provider Notes](Provider-Notes)
+- [Installation](Installation)
+  - [Platform Notes](Platform-Notes)
+  - [Provider Notes](Provider-Notes)
+- [Configuring Minicoin](Configuring-Minicoin)
 
 **Using Minicoin**
 
-[Manual](Manual)
-[Jobs](Jobs)
+- [Manual](Manual)
+- [Jobs](Jobs)
 
 **Customizing**
 
-[Machines](Machines)
-[Roles](Roles)
+- [Machines](Machines)
+- [Roles](Roles)
 
 ---
 
