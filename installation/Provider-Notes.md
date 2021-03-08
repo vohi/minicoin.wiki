@@ -26,7 +26,7 @@ for all of minicoin runs. If you don't have VirtualBox installed, you should
 set the default provider to what you want to use instead.
 
 Other providers that vagrant supports might work with just a few adjustments -
-[contributions](contributing.md) welcome!
+[contributions](../contributing.md) welcome!
 
 ## VirtualBox
 
