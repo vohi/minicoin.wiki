@@ -3,8 +3,8 @@
 ### Getting Started
 
 - [Installation](Installation)
-  - [Platform Notes](Platform-Notes)
-  - [Provider Notes](Provider-Notes)
+  - [Platform Notes](installation/Platform-Notes)
+  - [Provider Notes](installation/Provider-Notes)
 - [Configuring Minicoin](Configuring-Minicoin)
 
 ### Using Minicoin
