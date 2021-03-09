@@ -1,5 +1,3 @@
-# Configuring minicoin
-
 Minicoin is configured through `minicoin.yml` files. The default, global configuration lives in
 the minicoin directory, and includes default setting for folder sharing, and setting that apply to
 all machines.
@@ -29,7 +27,7 @@ settings:
         max_size: 20.0G
 ```
 
-## Default provisioning and file sharing
+# Default provisioning and file sharing
 
 Default rules are defined in the `settings` section of the `minicoin.yml` files.
 
