@@ -2,7 +2,7 @@
 
 #### Getting Started
 
-- [Installation](Installation)
+- [Installation](Installation/Installation)
   - [Platform Notes](installation/Platform-Notes)
   - [Provider Notes](installation/Provider-Notes)
 - [Configuring Minicoin](Configuring-Minicoin)
@@ -17,5 +17,5 @@
 
 - [Machines](Machines)
 - [Roles](Roles)
-- Defining Jobs
+- [Defining Jobs](Defining-Jobs)
 - [Contributing](Contributing)
