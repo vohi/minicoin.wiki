@@ -11,7 +11,8 @@
 
 - [Basic Usage](Manual/Basic-Usage)
 - [Running Jobs](Manual/Running-Jobs)
-- [Available Jobs](Manual/Jobs)
+- [Available Jobs](Manual/Available-Jobs)
+- [Debugging Techniques](Manual/Debugging-Techniques)
 
 #### Customizing Minicoin
 

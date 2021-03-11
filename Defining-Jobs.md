@@ -18,12 +18,12 @@ on Linux guests, `/home/vagrant`).
 Job scripts can make the following assumptions:
 
 * the first argument passed into the script is the directory on the guest
-  on which the job should operate it is the guest equivalent of
+  on which the job should operate. It is the guest equivalent of
 * the second argument, which is the directory on the host from which
   `minicoin` was run
 * the `minicoin/util` directory is available in `/minicoin/util` (or
-`C:\minicoin\util`), so utility scripts such as the option parsers can be
-found there
+  `C:\minicoin\util`), so utility scripts such as the option parsers can be
+  found there
 
 The `parse-opts` scripts in minicoin/util set the `JOBDIR` variable to the
 first argument, and will print a warning if that directory does not exist.

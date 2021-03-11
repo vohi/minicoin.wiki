@@ -4,7 +4,9 @@ all machines.
 
 User and project specific `minicoin.yml` files can extend and override those settings. User
 settings need to live in `~/minicoin/minicoin.yml`, project specific settings need to live in a
-`.minicoin/minicoin.yml` file within the directory from which minicoin will be run.
+`.minicoin/minicoin.yml` file within or above the directory from which minicoin will be run. The
+load order is global - user - project, allowing user settings to extend and override global
+settings, and project settings to extend and override user settings.
 
 The following example adds the `mutagen` role to all machine for file system syncing, and the
 `ccache` role to Ubuntu hosts:
@@ -26,6 +28,9 @@ settings:
         cache_dir: $GUEST_HOMES/$USER/.ccache
         max_size: 20.0G
 ```
+
+For a complete list of setting that can be configured for machines, see the [Machines](Machines)
+documentation.
 
 # Default provisioning and file sharing
 

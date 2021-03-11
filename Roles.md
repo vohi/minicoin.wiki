@@ -1,11 +1,5 @@
-# Roles
-
-Roles define what provisioning steps are executed when the machine is booted up
-for the first time via
-
-`$ minicoin up machine`
-
-or when provisioning is explicitly run using either
+A role is a collection of provisioning steps that are executed when the machine
+is booted up for the first time, or when provisioned explicitly using either
 
 `$ minicoin provision machine`
 
@@ -16,6 +10,29 @@ or
 At the end of provisioning, the machine should be able to execute the tasks it
 is designed for.
 
+Which roles a machine should have after provisioning is defined using the `roles`
+attribute in the machine's definition:
+
+```
+- name: multiple
+  box: generic/ubuntu2004
+  roles:
+    - base  # installs up basic packages
+    - build # installs build tools and dependencies
+    - test  # installs dependencies for tests to run
+
+- name: parameterized
+  box: generic/ubuntu2004
+  roles:
+    - role: arguments
+      param1: foo
+      param2: bar
+    - docker: name
+      image: foo/bar
+```
+
+Which parameters a role accepts depends on the role implementation.
+
 To re-apply a provisioning step defined by a specific role that the machine uses,
 run
 
@@ -25,32 +42,6 @@ e.g.
 
 `$ minicoin provision ubuntu1804 --provision-with linux-desktop:script`
 
-## Machine-specific provisioning
-
-Which roles a machine should have after provisioning is defined using the `roles`
-attribute in the machine's definition.
-
-```
-- name: simple
-  box: generic/ubuntu1804
-  roles: test # see roles/test
-
-- name: multiple
-  box: generic/ubuntu1804
-  roles:
-    - base
-    - build
-    - test
-
-- name: parameterized
-  box: generic/ubuntu1804
-  roles:
-    - role: arguments
-      param1: foo
-      param2: bar
-    - docker: name
-      image: foo/bar
-```
 
 # Supported Roles
 
