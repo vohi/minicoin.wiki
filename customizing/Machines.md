@@ -30,7 +30,7 @@ available boxes, see [vagrantcloud.com](https://vagrantcloud.com). These are
 primarily different versions of various linux distributions, perhaps with
 some software pre-installed to make them suitable for specific tasks. For
 minicoin, the boxes from the "generic" and "bento" namespaces are good choices,
-and available for a range of [providers](docs/provider-notes.md).
+and available for a range of [providers](../installation/Provider-Notes).
 
 ### Private boxes
 
@@ -115,4 +115,4 @@ org `tqtc`.
 code, takes care of setting appropriate defaults, works around limitations,
 and runs the provisioning steps from the machine's definition. You will
 probably never have to change this file, unless you want to
-[contribute](docs/contributing.md) to minicoin.
+[contribute](Contributing) to minicoin.

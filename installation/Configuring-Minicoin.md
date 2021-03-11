@@ -29,8 +29,8 @@ settings:
         max_size: 20.0G
 ```
 
-For a complete list of setting that can be configured for machines, see the [Machines](Machines)
-documentation.
+For a complete list of setting that can be configured for machines, see the
+[Machines](../customizing/Machines) documentation.
 
 # Default provisioning and file sharing
 

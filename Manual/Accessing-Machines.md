@@ -13,6 +13,6 @@ Run shell commands on the machine with:
 
 and get the local file listing with
 
-`$ minicoin ls [machine]`
+`$ minicoin ls [machine]` (minicoin extension)
 
 Other practical commands to access the machine are `upload`, `install`

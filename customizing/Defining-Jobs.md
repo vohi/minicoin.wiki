@@ -41,9 +41,8 @@ will make the test script print "Job works on '/home/user/qt'" on the
 Linux box, "Job works on 'C:\Users\user\qt'" on the Windows box, and
 "Job works on '/Users/user/qt'" on the macOS box.
 
-Otherwise, the roles for the machines will define what other
-assumptions scripts can make. See the [Roles](../README.md#roles)
-section for details.
+Otherwise, the roles for the machines will define what other assumptions
+scripts can make. See the [Roles](Roles) documentation for details.
 
 ## Pre- and post-run scripts
 

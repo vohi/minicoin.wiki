@@ -8,5 +8,4 @@ can be executed on machines. Jobs can receive command line arguments, access the
 host file system via folder sharing, and use the software installed through
 provisioning steps.
 
-See [Defining Jobs](#defining-jobs) for documentation on how to implement jobs.
-
+See [Defining Jobs](../customizing/Defining-Jobs) for documentation on how to implement jobs.
