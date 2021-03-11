@@ -229,5 +229,5 @@ It's possible to specify provider-specific settings. Many of these changes will
 only have an effect when the box is created, and cannot be changed during later
 provisioning, or when the box is already running.
 
-See the [Provider Notes](../installation/provider-notes.md) for provider-specific
+See the [Provider Notes](installation/Provider-Notes) for provider-specific
 provisioning roles.

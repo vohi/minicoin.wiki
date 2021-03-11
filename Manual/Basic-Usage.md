@@ -8,7 +8,7 @@ help to each command, run
 `$ minicoin <command> --help`
 
 The most important command, `run`, is documented separately at
-[Running Jobs](Running-Jobs).
+[Running Jobs](manual/Running-Jobs).
 
 # Basic machine operations
 

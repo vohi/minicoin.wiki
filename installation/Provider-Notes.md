@@ -1,5 +1,3 @@
-# Provider Notes and Requirements
-
 Vagrant communicates with different virtualization backends using `providers`.
 The default provider is [VirtualBox](https://virtualbox.org), since it's free
 and ships out of the box with vagrant.
@@ -22,11 +20,11 @@ or in the declaration of the machine in the `minicoin.yml` file:
 ```
 
 Or you can set the `VAGRANT_DEFAULT_PROVIDER` to change the default provider
-for all of minicoin runs. If you don't have VirtualBox installed, you should
+for all minicoin runs. If you don't have VirtualBox installed, you should
 set the default provider to what you want to use instead.
 
 Other providers that vagrant supports might work with just a few adjustments -
-[contributions](../customizing/Contributing) welcome!
+[contributions](customizing/Contributing) welcome!
 
 ## VirtualBox
 
@@ -57,7 +55,7 @@ should be passed on to the specified command of the `VBoxManage` tool.
   roles:
     - role: virtualbox
       modifyvm: # command of VBoxManage - see help for details
-        --description: "My test machine"
+        - description: "My test machine"
 ```
 
 ## VMware Fusion

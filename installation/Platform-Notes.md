@@ -1,12 +1,5 @@
-# Platform Notes and System Requirements
-
-The machines are managed using [vagrant](https://vagrantup.com); vagrant 2.2.4
-or later is required.
-
-Scripts are developed and tested on macOS and Windows 10 as hosts.
-
-While Vagrant and minicoin try to make the boxes all behave the same from
-the host's perspective, there are some guest-system specific requirements:
+Vagrant and minicoin try to make the boxes all behave the same from the
+host's perspective, but there are some guest-system specific requirements:
 
 ## Windows
 
@@ -31,12 +24,12 @@ is set to "macos".
 
 Since VirtualBox doesn't provide guest additions for Mac systems, minicoin is
 using sshfs for file sharing between the guest and the host. For this to work,
-the host needs to run an OpenSSL server that allows key based authentication.
+the host needs to run an SSH server that allows key based authentication.
 
 When bringing a Mac guest up, minicoin will create a dedicated SSH key pair,
 and add the public key to the `~/.ssh/authorized_keys` file. After a box has
 been destroyed, these keys will be deleted again, and removed from the
 `authorized_keys` file.
 
-VMware tools are supported for macOS guests, but the setup is not thoroughly
-tested.
+VMware tools are supported for macOS guests, so if you are using VMware Fusion
+as the VM provider, you don't need an SSH server on the host.

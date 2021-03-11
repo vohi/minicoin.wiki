@@ -13,8 +13,10 @@ homebrew. On Windows, the `setup.cmd` script uses the `chocolatey` package manag
 
 ## Manual setup
 
-To set things up manually, install [Vagrant](https://vagrantup.com). Vagrant
-requires a virtual machine provider, like [VirtualBox](https://virtualbox.org),
+To set things up manually, install [Vagrant](https://vagrantup.com); vagrant 2.2.14
+or later is required.
+
+Vagrant requires a virtual machine provider, like [VirtualBox](https://virtualbox.org),
 or an account with a cloud provider.
 
 See [provider specific details](provider-notes) for more information about providers.
