@@ -9,8 +9,8 @@
 
 #### Using Minicoin
 
-- [Managing Virtual Machines](Manual/Managing-Virtual-Machines)
 - [Running Jobs](Manual/Running-Jobs)
+- [Managing Virtual Machines](Manual/Managing-Virtual-Machines)
 - [Accessing Machines](Manual/Accessing-Machines)
 - [Available Jobs](Manual/Available-Jobs)
 - [Debugging Techniques](Manual/Debugging-Techniques)

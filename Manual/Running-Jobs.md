@@ -2,7 +2,7 @@ Jobs are executed using the `minicoin run` command.
 
 `$ minicoin run test ubuntu2004`
 
-This starts the `ubuntu2004` machine if it's not already running, uploads the
+This starts the `ubuntu2004` machine if it's not already running (see note), uploads the
 `jobs/test` subdirectory to the machine, and then runs the `main.sh` script
 (if the guest is Linux or Mac; on Windows the `main.cmd` script).
 
@@ -22,6 +22,10 @@ as the first two parameters to the job script. This allows the job to operate
 on the correct directory.
 
 Jobs are by default executed on the guest as the `vagrant` user.
+
+*Note:* It is often a good idea to start the machine explicitly and let the file
+system syncing finish before running jobs. See the documentation on
+[managing virtual machines](Manual/Managing-Virtual-Machines) for relevant commands.
 
 # Job documentation
 
