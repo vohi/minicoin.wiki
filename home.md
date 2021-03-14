@@ -4,6 +4,10 @@ using virtual machines that run either locally, or in the cloud.
 
 # Example workflows
 
+The following examples illustrate how minicoin can support cross-platform Qt
+development. For more information about the various options used here, see the
+[documentation on how to run jobs](Manual/Running-Jobs).
+
 ## Build local clone of Qt
 
 on Windows 10
