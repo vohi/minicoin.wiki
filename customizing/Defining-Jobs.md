@@ -8,7 +8,7 @@ preference).
 When running
 
 ```
-$ minicoin run guest job
+$ minicoin run job guest
 ```
 
 The entire job directory will be uploaded to the guest, and executed via
@@ -34,7 +34,7 @@ system:
 
 ```
 $ cd ~/qt
-$ minicoin run ubuntu1804 windows10 macos1013 test
+$ minicoin run test ubuntu1804 windows10 macos1013
 ```
 
 will make the test script print "Job works on '/home/user/qt'" on the
