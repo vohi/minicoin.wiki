@@ -53,14 +53,14 @@ after the `run` command. The most important options are
 
 * `--privileged` executes the command with elevated privileges
 
-Some scripts require privileged access, esp on Windows when software needs
-to be installed.
-
 * `--parallel` executes the job on all machines at the same time
 
-* `--console` on Windows, runs the job directly in the WinRM session rather
-than launching it in an interactive desktop session via psexec. This saves
-a fair amount of execution overhead, but the job won't be able to interact
+* `--jobconfig` selects a predefined configuration for the job. See
+[implicit job parameters](customizing/Machines#implicit-job-parameters)
+
+* `--console` on Windows, runs the job directly in the WinRM session instead
+of launching it in an interactive desktop session via a scheduled task. This
+saves a fair amount of execution overhead, but the job won't be able to interact
 with the desktop. This parameter has no effect on Linux or macOS guests.
 
 * `--repeat COUNT` runs the job COUNT times in a loop. This is useful for
