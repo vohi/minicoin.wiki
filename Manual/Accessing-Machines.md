@@ -15,4 +15,8 @@ and get the local file listing with
 
 `$ minicoin ls [machine]` (minicoin extension)
 
-Other practical commands to access the machine are `upload`, `install`
+Other practical commands to access the machine are `upload`, `download`,
+and `install`.
+
+To manage file system syncing with mutagen, see the `minicoin mutagen`
+command extension.
