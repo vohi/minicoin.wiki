@@ -1,11 +1,18 @@
 # Setup
 
-Clone this repository, and run the relevant `setup.sh` script to install `minicoin`
+Clone this repository, and run the relevant `setup` script to install `minicoin`
 and its dependencies:
 
 ```
 $ cd minicoin
 $ ./setup.sh
+```
+
+or
+
+```
+C:\Users\me> cd minicoin
+C:\Users\me\minicoin> setup
 ```
 
 The setup script uses `apt`, so requires Debian Linux. On macOS, the script requires
