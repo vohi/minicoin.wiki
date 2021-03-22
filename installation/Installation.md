@@ -18,6 +18,16 @@ C:\Users\me\minicoin> setup
 The setup script uses `apt`, so requires Debian Linux. On macOS, the script requires
 homebrew. On Windows, the `setup.cmd` script uses the `chocolatey` package manager.
 
+## Host platform specifics
+
+On macOS 11, have to give VirtualBox permission to install and use kernel extensions.
+You will see messages during the installation process. Make the changes in the system
+preferences, but wait with the reboot until after the installation is completed.
+
+On recent Windows 10, the firewall might block network traffic from VirtualBox. You
+will have to change the firewall settings to allow that traffic through.
+
+
 ## Manual setup
 
 To set things up manually, install [Vagrant](https://vagrantup.com); vagrant 2.2.14
