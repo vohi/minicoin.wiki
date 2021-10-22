@@ -20,7 +20,7 @@ homebrew. On Windows, the `setup.cmd` script uses the `chocolatey` package manag
 
 ## Host platform specifics
 
-On macOS 11, have to give VirtualBox permission to install and use kernel extensions.
+On macOS 11, you have to give VirtualBox permission to install and use kernel extensions.
 You will see messages during the installation process. Make the changes in the system
 preferences, but wait with the reboot until after the installation is completed.
 
