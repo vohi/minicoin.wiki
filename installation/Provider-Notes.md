@@ -29,7 +29,9 @@ Other providers that vagrant supports might work with just a few adjustments -
 ## VirtualBox
 
 VirtualBox is the default choice for vagrant; it's free and cross platform,
-and good enough for most use cases.
+and good enough for most use cases. The minicoin setup script installs VirtualBox
+version 6.1.26; users have reported issues with later versions, such as
+[errors when trying to create the private network](https://discuss.hashicorp.com/t/vagrant-2-2-18-osx-11-6-cannot-create-private-network/30984/6).
 
 When using VirtualBox, you will also need the
 [Oracle VM VirtualBox Extension Pack](https://www.virtualbox.org/wiki/Downloads).
