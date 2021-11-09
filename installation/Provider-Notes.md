@@ -146,6 +146,10 @@ provisioning to specify the image from which the box should be deployed, e.g
     roles:
       - role: azure
         vm_image_urn: canonical:ubuntuserver:18.04-LTS:latest
+        vm_size: Standard_D5_v2 # 16 vCPU, 56GB RAM
+        data_disks:
+          - name: "disk2"
+            size_gb: 30
       - role: mutagen
         paths:
           - ~/qt/dev/qtbase
@@ -160,6 +164,7 @@ used by the provider:
 
 * `location` - the location in which to launch the VM; defaults to `northeurope`
 * `vm_name` - the name the VM should have; generated to be unique by default
+* `vm_size` - a size as per the [Azure documentation](https://docs.microsoft.com/en-us/azure/virtual-machines/dv2-dsv2-series)
 * `vm_image_urn` - the name of the image on the Azure marketplace that the VM should use
 * `resource_group_name` - the name of the Azure resource group; generated to be unique by default
 
