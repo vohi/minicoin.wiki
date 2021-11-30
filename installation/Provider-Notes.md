@@ -96,6 +96,21 @@ but sometimes it's necessary to restart the `vagrant-vmware-utility` services (u
 launchctl or systemctl), to wipe out configuration files (in `/opt/vagrant-vmware-desktop`),
 or even to reboot the host computer to reset the network services.
 
+The following script, plus restarting the Fusion application, often works when running into problems:
+
+```
+if [[ $EUID -ne 0 ]]
+then
+    >&2 echo "Remember to run as sudo"
+    exit 1
+fi
+
+/Applications/VMware\ Fusion.app/Contents/Library/vmnet-cli --stop
+/Applications/VMware\ Fusion.app/Contents/Library/vmnet-cli --start
+launchctl stop com.vagrant.vagrant-vmware-utility 
+launchctl start com.vagrant.vagrant-vmware-utility 
+```
+
 ### VMware specific provisioning
 
 Use the `vmware_desktop` role to provide a list of keys and values that
