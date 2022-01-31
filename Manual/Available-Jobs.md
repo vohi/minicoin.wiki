@@ -6,7 +6,9 @@ name of the job that should be run, e.g.
 `$ minicoin run --verbose --console build --target Widgets windows10`
 
 `--verbose` and `--console` are options of `run`, whereas `--target` is an
-option for the `build` job
+option for the `build` job. Some jobs support trailing options as well, e.g.
+
+`$ minicoin run ctest ubuntu2004 -- -L corelib/kernel`
 
 For a list of supported run options as well as available jobs, run
 
