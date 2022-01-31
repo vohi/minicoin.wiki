@@ -124,30 +124,27 @@ should be used as VMX settings.
 
 # Cloud providers
 
+minicoin boxes that are specifically designed for cloud providers are available
+publicly from the [Vagrant Cloud](https://app.vagrantup.com/minicoin).
+
 Boxes for cloud providers are typically special box files that make cloud specific
 settings, such as the instance type. The operating systems for the cloud are typically
-services OSes, and might need some extra provisioning. Making cloud instances
+server OSes, and might need some extra provisioning. Making cloud instances
 accessible over the internet, and at the same time reasonably secure, requires further
 configuration.
 
-If the box for a machine is available for the cloud provider as well and defines the
-azure-specific attributes, then you can work with the box as usual, passing e.g.
-`--provider azure` to minicoin when bringing the box up:
-
-`$ minicoin up windows10 --provider azure`
-
 When using a box specifically packaged to be used with the cloud provider, then
-set the `provider` attribute in the machine definition as well:
+set the `provider` attribute in the machine definition:
 
 ```
   - name: ubuntu-on-aws
-    box: my_boxes/ubuntu-aws
+    box: minicoin/linux-cloud
     provider: aws
 ```
 
-The `--provider` command line option does then not need to be set.
+Alternatively, pass the `--provider` option to `minicoin up`.
 
-With cloud providers, minicoin will disable all folder sharing, as it is either
+With cloud providers, `minicoin` will disable all folder sharing, as it is either
 not possible or anyway not desired to share an entire home directory with a remote
 server. Instead, use the `mutagen` role to set up folder syncing.
 
@@ -173,7 +170,8 @@ following resources:
 * the security group has ingress rules for common ports, allowing connections
   from the public IP of the current host
 
-Install the `aws` dummy box for vagrant via
+Instead of using a `minicoin` box prepared for AWS, you can install the `aws`
+dummy box via
 
 `$ vagrant box add aws/dummy https://github.com/mitchellh/vagrant-aws/raw/master/dummy.box`
 
@@ -233,7 +231,8 @@ $ az account show
 $ az account list-locations --output tsv
 ```
 
-Install the `azure` dummy box for vagrant via
+Instead of using a `minicoin` box prepared for Azure, you can install the
+"dummy" box via
 
 `$ vagrant box add azure/dummy https://github.com/azure/vagrant-azure/raw/v2.0/dummy.box --provider azure`
 
@@ -255,8 +254,6 @@ provisioning to specify the image from which the box should be deployed, e.g
         paths:
           - ~/qt/dev/qtbase
 ```
-
-To start such a box, you won't need to pass the `--provider` parameter to `minicoin up`.
 
 ### Azure specific provisioning
 
