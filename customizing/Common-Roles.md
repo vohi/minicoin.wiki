@@ -1,5 +1,5 @@
-These roles are used by machines that are defined in the default minicoin
-configuration.
+These roles are used by machines that are defined in the default
+[minicoin configuration](https://git.qt.io/vohilshe/minicoin/-/blob/master/minicoin/minicoin.yml).
 
 ## Platform Specific Roles
 
