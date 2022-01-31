@@ -10,14 +10,16 @@
 #### Using Minicoin
 
 - [Running Jobs](Manual/Running-Jobs)
+  - [Available Jobs](Manual/Available-Jobs)
 - [Managing Virtual Machines](Manual/Managing-Virtual-Machines)
 - [Accessing Machines](Manual/Accessing-Machines)
-- [Available Jobs](Manual/Available-Jobs)
 - [Debugging Techniques](Manual/Debugging-Techniques)
 
 #### Customizing Minicoin
 
 - [Machines](customizing/Machines)
 - [Roles](customizing/Roles)
+  - [Role Types](customizing/Role-Types)
+  - [Common Roles](customizing/Common-Roles)
 - [Defining Jobs](customizing/Defining-Jobs)
 - [Contributing](customizing/Contributing)
