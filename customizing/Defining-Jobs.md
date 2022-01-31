@@ -21,8 +21,8 @@ Job scripts can make the following assumptions:
   on which the job should operate. It is the guest equivalent of
 * the second argument, which is the directory on the host from which
   `minicoin` was run
-* the `minicoin/util` directory is available in `/minicoin/util` (or
-  `C:\minicoin\util`), so utility scripts such as the option parsers can be
+* the `minicoin/util` directory is available in `/opt/minicoin/util` (or
+  `C:\opt\minicoin\util`), so utility scripts such as the option parsers can be
   found there
 
 The `parse-opts` scripts in minicoin/util set the `JOBDIR` variable to the
