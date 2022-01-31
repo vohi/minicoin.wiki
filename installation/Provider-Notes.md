@@ -6,6 +6,7 @@ Other providers that minicoin is tested with are:
 
 * [VMware Fusion](https://www.vmware.com/products/fusion.html); use `vmware_desktop`
 as the provider
+* [Amazon Web Services](https://aws.amazon.com); use `aws` as the provider
 * [Microsoft Azure](https://portal.azure.com); use `azure` as the provider
 
 The provider can be specified explicitly when bringing up a machine:
@@ -19,12 +20,17 @@ or in the declaration of the machine in the `minicoin.yml` file:
   provider: azure
 ```
 
-Or you can set the `VAGRANT_DEFAULT_PROVIDER` to change the default provider
-for all minicoin runs. If you don't have VirtualBox installed, you should
-set the default provider to what you want to use instead.
+Or you can set the `VAGRANT_DEFAULT_PROVIDER` environment to change the default
+provider for all minicoin runs. If you don't have VirtualBox installed, you
+should set the default provider to what you want to use instead.
 
 Other providers that vagrant supports might work with just a few adjustments -
 [contributions](customizing/Contributing) welcome!
+
+# Providers running local VMs
+
+These providers run virtual machines on the local computer, sharing limited
+resources like CPU and memory with the host OS.
 
 ## VirtualBox
 
@@ -116,11 +122,102 @@ launchctl start com.vagrant.vagrant-vmware-utility
 Use the `vmware_desktop` role to provide a list of keys and values that
 should be used as VMX settings.
 
+# Cloud providers
+
+Boxes for cloud providers are typically special box files that make cloud specific
+settings, such as the instance type. The operating systems for the cloud are typically
+services OSes, and might need some extra provisioning. Making cloud instances
+accessible over the internet, and at the same time reasonably secure, requires further
+configuration.
+
+If the box for a machine is available for the cloud provider as well and defines the
+azure-specific attributes, then you can work with the box as usual, passing e.g.
+`--provider azure` to minicoin when bringing the box up:
+
+`$ minicoin up windows10 --provider azure`
+
+When using a box specifically packaged to be used with the cloud provider, then
+set the `provider` attribute in the machine definition as well:
+
+```
+  - name: ubuntu-on-aws
+    box: my_boxes/ubuntu-aws
+    provider: aws
+```
+
+The `--provider` command line option does then not need to be set.
+
+With cloud providers, minicoin will disable all folder sharing, as it is either
+not possible or anyway not desired to share an entire home directory with a remote
+server. Instead, use the `mutagen` role to set up folder syncing.
+
+## Amazon Web Services
+
+Using AWS with minicoin requires the
+[`vagrant-aws`](https://github.com/mitchellh/vagrant-aws) plugin to be installed.
+
+`$ vagrant plugin install vagrant-aws`
+
+In addition, the [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
+needs to be installed, and you need to have AWS credentials:
+
+`$ aws configure`
+
+minicoin checks the setup of the AWS account when validating or starting
+a machine that uses the AWS provider, testing and if possible correcting the
+following resources:
+
+* the account exists
+* a default VPC exists in the account
+* a security group `minicoin` exists within the default VPC
+* the security group has ingress rules for common ports, allowing connections
+  from the public IP of the current host
+
+Install the `aws` dummy box for vagrant via
+
+`$ vagrant box add aws/dummy https://github.com/mitchellh/vagrant-aws/raw/master/dummy.box`
+
+and then use `aws/dummy` as the box in your machine definition. Finally, apply AWS specific
+provisioning to specify the image from which the box should be deployed, e.g
+
+```
+  - name: ubuntu-on-aws
+    box: aws/dummy
+    provider: aws
+    roles:
+      - role: aws
+        ami: ami-0a8e758f5e873d1c1
+        instance_type: t2.2xlarge
+      - role: mutagen
+        paths:
+        - ~/qt/dev/qtbase
+```
+
+### AWS specific provisioning
+
+Use the `aws` role to provide a list of keys and values that should be
+used by the provider. The most important ones are:
+
+* `region` - the region in which to launch the VM; defaults to `eu-west-1`, e.g. Ireland
+* `ami` - the AMI from which the instance should be created
+* `instance_type` - the instance type, which defines amount of vCPUs and memory available;
+  check the instance catalogue on the AWS console for details and prices.
+
+See the [AWS plugin documentation](https://github.com/mitchellh/vagrant-aws) for a complete list
+of available settings.
+
+### Other AWS settings
+
+Account information and credentials are read from the user's AWS profile,
+and you can use environment variables to override specific settings:
+
+* `AWS_VM_ADMIN_PASSWORD` - the password for the admin user account on the VM
+
 
 ## Microsoft Azure
 
 Using Azure with minicoin requires the
-['vagrant-azure](https://github.com/Azure/vagrant-azure) plugin to be installed.
+[`vagrant-azure`](https://github.com/Azure/vagrant-azure) plugin to be installed.
 
 `$ vagrant plugin install vagrant-azure`
 
@@ -136,27 +233,16 @@ $ az account show
 $ az account list-locations --output tsv
 ```
 
-With the azure provider, minicoin will disable all folder sharing, as it is usually
-not desired to share an entire home directory with a remote server. Instead, use
-the `mutagen` role to set up folder syncing.
+Install the `azure` dummy box for vagrant via
 
-If the box for a machine is available for azure as well and defines the azure-specific
-attributes, then you can work with the box as usual, passing `--provider azure` to
-minicoin when bringing the box up, e.g.
+`$ vagrant box add azure/dummy https://github.com/azure/vagrant-azure/raw/v2.0/dummy.box --provider azure`
 
-`$ minicoin up windows10 --provider azure`
-
-When defining a box specific to be used with Azure, set the `provider` attribute to
-`azure`. Install the `azure` dummy box for vagrant via
-
-`$ vagrant box add azure-dummy https://github.com/azure/vagrant-azure/raw/v2.0/dummy.box --provider azure`
-
-and then use `azure-dummy` as the box in your machine definition. Finally, apply azure specific
+and then use `azure/dummy` as the box in your machine definition. Finally, apply azure specific
 provisioning to specify the image from which the box should be deployed, e.g
 
 ```
-  - name: ubuntu-azure
-    box: azure-dummy
+  - name: ubuntu-on-azure
+    box: azure/dummy
     provider: azure
     roles:
       - role: azure
