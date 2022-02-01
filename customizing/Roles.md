@@ -8,7 +8,7 @@ or
 `$ minicoin up --provision machine`
 
 At the end of provisioning, the machine should be able to execute the tasks it
-is designed for.
+is designed for. `minicoin` provides a library of [common roles](Common-Roles).
 
 Which roles a machine should have after provisioning is defined using the `roles`
 attribute in the machine's definition:
