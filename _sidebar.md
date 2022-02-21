@@ -23,3 +23,12 @@
   - [Common Roles](customizing/Common-Roles)
 - [Defining Jobs](customizing/Defining-Jobs)
 - [Contributing](customizing/Contributing)
+
+#### Tutorials
+
+These tutorials assume that you have [installed minicoin](installation/Installation).
+
+- [Configure local minicoin](tutorials/Configure-Local-Minicoin)
+- [Building Qt in a local Windows VM](tutorials/Building-Qt)
+- [Continuously running a unit test](tutorial/Run-Test-Continuously)
+- [Building and testing Qt using AWS](tutorials/Build-Qt-Using-AWS)
