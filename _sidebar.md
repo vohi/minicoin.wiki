@@ -30,5 +30,5 @@ These tutorials assume that you have [installed minicoin](installation/Installat
 
 - [Configure local minicoin](tutorials/Configure-Local-Minicoin)
 - [Building Qt in a local Windows VM](tutorials/Building-Qt)
-- [Continuously running a unit test](tutorial/Run-Test-Continuously)
+- [Continuously running a unit test](tutorials/Run-Test-Continuously)
 - [Building and testing Qt using AWS](tutorials/Build-Qt-Using-AWS)
