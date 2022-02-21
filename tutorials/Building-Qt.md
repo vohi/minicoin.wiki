@@ -99,4 +99,4 @@ Once the test run is complete, we should see the output from the auto test in
 our local terminal, with `PASS`ing test functions marked in green, hopefully
 no red lines for `FAIL`ures, and perhaps a few yellow lines for skipped tests.
 
-Next: [Continuously running unit tests in a local VM](tutorial/Run-Test-Continuously)
+Next: [Continuously running unit tests in a local VM](tutorials/Run-Test-Continuously)
