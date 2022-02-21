@@ -200,6 +200,7 @@ used by the provider. The most important ones are:
 * `ami` - the AMI from which the instance should be created
 * `instance_type` - the instance type, which defines amount of vCPUs and memory available;
   check the instance catalogue on the AWS console for details and prices.
+* `storage` - a list of EBS volumes, which can be either a size or snapshot, or a volume ID
 
 See the [AWS plugin documentation](https://github.com/mitchellh/vagrant-aws) for a complete list
 of available settings.
