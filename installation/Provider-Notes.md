@@ -20,7 +20,24 @@ or in the declaration of the machine in the `minicoin.yml` file:
   provider: azure
 ```
 
-Or you can set the `VAGRANT_DEFAULT_PROVIDER` environment to change the default
+In the `provider` setting of the machine declaration you can also make provider
+specific configurations, which will only apply when the machine is brought up
+with the respective provider. If you declare settings for multiple providers,
+the the first provider will be the default provider.
+
+```
+- name: windows10
+  provider:
+    vmware_desktop:
+      # vmware_desktop specific settings
+    virtualbox:
+      # vbox specific settings
+```
+
+This box will be brought up with VMware Desktop if no provider is explicitly
+set via the `--provider` command line option.
+
+You can also set the `VAGRANT_DEFAULT_PROVIDER` environment to change the default
 provider for all minicoin runs. If you don't have VirtualBox installed, you
 should set the default provider to what you want to use instead.
 
@@ -54,14 +71,14 @@ doesn't work).
 
 ### VirtualBox specific provisioning
 
-Use the `virtualbox` role to provide a list of keys and values that
+Provide a list of keys and values under the `virtualbox` provider that
 should be passed on to the specified command of the `VBoxManage` tool.
 
 ```
 - name: linux
   box: generic/ubuntu1804
-  roles:
-    - role: virtualbox
+  provider:
+    virtualbox:
       modifyvm: # command of VBoxManage - see help for details
         - description: "My test machine"
 ```
@@ -119,8 +136,14 @@ launchctl start com.vagrant.vagrant-vmware-utility
 
 ### VMware specific provisioning
 
-Use the `vmware_desktop` role to provide a list of keys and values that
-should be used as VMX settings.
+Provide a list of keys and values that should be used as VMX settings
+under the `vmware_desktop` provider:
+
+```
+  provider:
+    vmware_desktop:
+      key: value
+```
 
 # Cloud providers
 
@@ -181,11 +204,11 @@ provisioning to specify the image from which the box should be deployed, e.g
 ```
   - name: ubuntu-on-aws
     box: aws/dummy
-    provider: aws
-    roles:
-      - role: aws
+    provider:
+      aws:
         ami: ami-0a8e758f5e873d1c1
         instance_type: t2.2xlarge
+    roles:
       - role: mutagen
         paths:
         - ~/qt/dev/qtbase
@@ -243,14 +266,14 @@ provisioning to specify the image from which the box should be deployed, e.g
 ```
   - name: ubuntu-on-azure
     box: azure/dummy
-    provider: azure
-    roles:
-      - role: azure
+    provider:
+      azure:
         vm_image_urn: canonical:ubuntuserver:18.04-LTS:latest
         vm_size: Standard_D5_v2 # 16 vCPU, 56GB RAM
         data_disks:
           - name: "disk2"
             size_gb: 30
+    roles:
       - role: mutagen
         paths:
           - ~/qt/dev/qtbase
