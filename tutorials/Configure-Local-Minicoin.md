@@ -118,8 +118,8 @@ fs_mappings:
   ".": C:\opt\minicoin
   "/Users/you": C:\Users\you
   "~/qt/dev": C:/Users/vagrant/qt/dev
-actual_shared_folders:
-  ".": "/minicoin"
+default_shared_folders:
+  ".": "/opt/minicoin"
   "/Users/you": "/you"
 hash: 80
 guest_homes: C:\Users
