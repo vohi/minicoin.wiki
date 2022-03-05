@@ -83,28 +83,6 @@ role, and specify a list of local files and remote destinations, e.g:
 The local file needs to exist on the host. On the guest, the necessary
 directory structure will be created automatically.
 
-## Mutagen file system sync
-
-Use the [`mutagen`](https://mutagen.io) role to sync local directories to the
-guest file system.
-
-```
-- name: box
-  box: generic/ubuntu1804
-  roles:
-    - role: mutagen
-      paths:
-        - ~/qt/dev/qtbase
-        - ~/qt/dev/qtdeclarative
-```
-
-If `mutagen` is available on the host, then the sync will be created on the host.
-Otherwise (or if the `reverse` attribute is set to true), `mutagen` will be
-installed on the guest, and will communicate to the host system via ssh (which
-requires an SSH server on the host).
-
-For cloud VMs, `mutagen` needs to be installed on the host.
-
 ## Docker
 
 minicoin can build a Dockerfile, or run a docker image.

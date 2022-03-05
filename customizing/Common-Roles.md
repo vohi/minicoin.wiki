@@ -80,26 +80,9 @@ roles:
         $HOME/.gitconfig: ~/.gitconfig
 ```
 
-### mutagen
+## Provider configuration
 
-Defines file system synching via mutagen. In contrast to regular shared
-folders, `mutagen` based file system synching copies the contents from
-the host path to the guest. This is the only way to make local sources
-available on cloud VMs, and also for local VMs it results in significantly
-faster build times than host file access via shared folders.
-
-```
-roles:
-  - role: mutagen
-    paths:
-        - ~/qt/dev
-        - ~/qt/5.15
-```
-
-## Provider roles
-
-Provider roles allow for detail configuration of provider specific settings
-of the guest.
+Provider settings allow for detail configuration of the provider.
 
 See the [Provider Notes](../installation/Provider-Notes) for the documentation
 of this role for each provider.
