@@ -11,12 +11,12 @@ editor.
 
 # Optimized default machine configuration
 
-We can make settings that apply to all machines in the `defaults:` group of the
-`settings:` section:
+We can make settings that apply to all or some machines in the `settings:`
+section by specifying a regular expression.
 
 ```
 settings:
-  defaults:
+  /.*/: # matches all machines
 ```
 
 To get the most out of local VMs, we can make sure that they get enough compute
@@ -26,6 +26,8 @@ in parallel. As a rule of thumb, we should allocate at least 1 GB of RAM per CPU
 core, but make it 2 GB per core if you can:
 
 ```
+settings:
+  /.*/:
     cpus: 4
     memory: 8196
 ```
@@ -36,10 +38,9 @@ the rather slow file access via folder sharing that providers like VirtualBox
 and VMware implement):
 
 ```
-    roles:
-      - role: mutagen
-        paths:
-          - ~/qt/dev
+    shared_folders:
+      mutagen:
+        - ~/qt/dev
 ```
 
 This will create a file system sync for the local `dev` worktree of Qt for all
@@ -50,8 +51,8 @@ layout, and add more paths if you want.
 
 # Settings for groups of machines
 
-The settings in the `defaults:` group apply to all machines, but we can also
-apply such global settings to a group of machines matching a regular expression.
+So far settings were applied to all machines matching `/.*/`, but we can also
+apply such global settings to a subset of machines.
 
 ```
   /windows.*/: # for all machines that match this regular expression
@@ -97,15 +98,14 @@ machine:
   name: windows11
   box: tqtc/windows11
   roles:
-  - role: mutagen
-    paths:
-    - "~/qt/dev"
   - windows-tools
   - msvc2019
   - windows-setup
   shared_folders:
-  - "$PWD": "/opt/minicoin"
-  - "$HOME_SHARE": "$GUEST_HOMES/$USER"
+    "$PWD": "/opt/minicoin"
+    "$HOME_SHARE": "$GUEST_HOMES/$USER"
+    mutagen:
+    - "~qt/dev"
   cpus: 8
   memory: 16392
   os: windows
