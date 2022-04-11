@@ -55,6 +55,13 @@ To destroy a machine, run
 
 *Note:* Any data that lives only on the machine will be lost.
 
+To update a machine, run
+
+`$ minicoin box update [machine-name]`
+
+Note that this will only update the base image. To update the VM that gets run,
+you'll need to  recreate (destroy, then up) the machine.
+
 Other useful commands `suspend` to freeze the machine (restart with `resume`),
 and the `snapshot` sub-commands to save known good states of machines
 (for instance, after provisioning or cloning).
