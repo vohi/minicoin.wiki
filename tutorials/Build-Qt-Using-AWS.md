@@ -63,7 +63,7 @@ on it as part of the provisioning step:
 
 ```
     roles:
-      - linux-builder
+      - qt-builder
       - linux-desktop
       - vnc-server
 ```
